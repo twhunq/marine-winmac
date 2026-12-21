@@ -1,0 +1,11 @@
+{
+    "version":  "1.0.1",
+    "tag":  "v1.0.1",
+    "released_at":  "2026-12-21T18:21:42Z",
+    "asset":  "MarineWinMac-Setup-x64.exe",
+    "size":  5244500,
+    "sha256":  "c9c6bfbcc05cf4aef6138246bcb540a18fedbe41d0225f88b381c4f6ec475123",
+    "url":  "https://github.com/twhunq/marine-winmac/releases/download/v1.0.1/MarineWinMac-Setup-x64.exe",
+    "notes_vi":  "Thêm hiệu ứng làm mờ nền toàn màn hình khi mở Control Center giúp các nút điều khiển nổi bật rõ ràng hơn, cùng trang quảng cáo thiết kế lại kèm xem thử 17 hiệu ứng đóng cửa sổ.",
+    "notes_en":  "Added a soft full-screen focus blur backdrop behind Control Center for clearer readability, plus a redesigned landing page with an interactive 17 window-close effects showcase."
+}

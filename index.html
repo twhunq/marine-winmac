@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#fbfbfd">
+  <title>Marine WinMac — macOS Liquid Glass cho Windows</title>
+  <meta name="description" content="Marine WinMac — Trải nghiệm macOS Liquid Glass cho Windows 10 &amp; 11. Siêu nhẹ ~7 MB RAM, giao diện mượt mà, tự động cập nhật.">
+  <meta property="og:title" content="Marine WinMac — macOS Liquid Glass cho Windows">
+  <meta property="og:description" content="Biến màn hình Windows quen thuộc thành không gian kính lỏng mượt mà, siêu nhẹ chỉ khoảng 7 MB RAM.">
+  <meta property="og:image" content="./assets/showcase/desktop-live.jpg">
+  <link rel="icon" type="image/png" href="./assets/marine-m-logo.png">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <!-- Adaptive Liquid Glass Navbar -->
+  <header class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="#top" class="brand">
+        <img src="./assets/marine-m-logo.png" alt="Marine WinMac" width="28" height="28" class="brand-logo">
+        <span>Marine WinMac</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#highlights" data-i18n="navHighlights">Tính năng</a>
+        <a href="#closefx" data-i18n="navCloseFx">Hiệu ứng</a>
+        <a href="#settings" data-i18n="navSettings">Tùy biến</a>
+        <a href="#faq" data-i18n="navFaq">Hỏi đáp</a>
+      </nav>
+      <div class="nav-actions">
+        <button id="lang-toggle" class="lang-btn" type="button" aria-label="Switch language">EN</button>
+        <a href="#download" class="nav-cta" data-i18n="navCta">Tải miễn phí</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Section 1: Apple Product Stage Hero (Light Surface) -->
+    <section class="hero">
+      <div class="container hero-copy">
+        <div class="hero-emblem" aria-hidden="true">
+          <img src="./assets/marine-m-logo.png" alt="" width="64" height="64">
+        </div>
+
+        <p class="hero-eyebrow">
+          <span class="eyebrow-dot" aria-hidden="true"></span>
+          <span data-i18n="eyebrowOs">Windows 10 &amp; 11</span>
+          <span class="sep" aria-hidden="true">·</span>
+          <strong id="hero-version">v1.0.1</strong>
+          <span class="sep" aria-hidden="true">·</span>
+          <span data-i18n="eyebrowFree">Miễn phí</span>
+        </p>
+
+        <h1 class="hero-title" data-i18n="heroTitle">macOS Liquid Glass. Nay trên Windows.</h1>
+
+        <p class="hero-lead" data-i18n="heroLead">
+          Biến màn hình Windows quen thuộc thành không gian kính lỏng mượt mà — siêu nhẹ chỉ khoảng 7 MB RAM.
+        </p>
+
+        <div class="hero-actions">
+          <a id="hero-download-btn" class="btn btn-primary" href="https://github.com/twhunq/marine-winmac/releases/latest/download/MarineWinMac-Setup-x64.exe">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            <span data-i18n="heroDlBtn">Tải miễn phí (.exe)</span>
+            <span id="hero-file-size" class="btn-meta">5.0 MB</span>
+          </a>
+          <a href="#stage" class="btn-link" data-i18n="heroExplore">Xem giao diện thực tế ↓</a>
+        </div>
+      </div>
+
+      <!-- Wide Live Desktop Stage -->
+      <div class="container stage-wrap" id="stage">
+        <div class="stage-toolbar">
+          <div class="segmented" role="tablist" aria-label="Theme preview">
+            <button type="button" class="seg-btn is-active" role="tab" aria-selected="true" data-stage-slide="0" data-i18n="stageDark">Tối · Hình nền động</button>
+            <button type="button" class="seg-btn" role="tab" aria-selected="false" data-stage-slide="1" data-i18n="stageLight">Sáng · Bloom</button>
+          </div>
+          <button type="button" id="stage-zoom-btn" class="ghost-pill">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/>
+              <line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/>
+            </svg>
+            <span data-i18n="zoomLabel">Phóng to</span>
+          </button>
+        </div>
+
+        <div class="stage-frame">
+          <div class="stage-screen" id="stage-screen" role="button" tabindex="0" aria-label="Xem toàn màn hình">
+            <video id="banner-live-video" class="stage-media is-active" data-stage-media="0" src="./assets/showcase/desktop-live.mp4" poster="./assets/showcase/desktop-live.jpg" autoplay muted loop playsinline preload="auto"></video>
+            <img class="stage-media" data-stage-media="1" src="./assets/showcase/desktop-bloom.jpg" alt="Marine WinMac Light Bloom">
+          </div>
+        </div>
+
+        <!-- 4-Column Key Benefit Strip -->
+        <div class="metric-strip reveal">
+          <div class="metric-item">
+            <strong class="metric-val" data-i18n="m1Val">~7 MB RAM</strong>
+            <span class="metric-lbl" data-i18n="m1Lbl">Nhẹ suốt cả ngày</span>
+          </div>
+          <div class="metric-item">
+            <strong class="metric-val" data-i18n="m2Val">12 Tiện ích</strong>
+            <span class="metric-lbl" data-i18n="m2Lbl">Trực quan ngay màn hình</span>
+          </div>
+          <div class="metric-item">
+            <strong class="metric-val" data-i18n="m3Val">17 Hiệu ứng</strong>
+            <span class="metric-lbl" data-i18n="m3Lbl">Đóng cửa sổ mượt mà</span>
+          </div>
+          <div class="metric-item">
+            <strong class="metric-val" data-i18n="m4Val">100% An toàn</strong>
+            <span class="metric-lbl" data-i18n="m4Lbl">Không đụng tệp hệ thống</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Optional Video Slot (hidden unless config.js sets videoUrl) -->
+    <section id="video" class="container section-opt" hidden>
+      <div class="video-stage" id="video-stage"></div>
+    </section>
+
+    <!-- Section 2: Cinema Dark Chapter — Notch / Dynamic Island -->
+    <section id="highlights" class="chapter-dark">
+      <div class="container">
+        <div class="section-head center reveal">
+          <p class="eyebrow-dark" data-i18n="notchEyebrow">Dynamic Island</p>
+          <h2 class="section-title-dark" data-i18n="notchTitle">Mọi thao tác nhanh. Ngay đỉnh màn hình.</h2>
+          <p class="section-lead-dark" data-i18n="notchLead">
+            Tập trung nghe nhạc, thả tệp nhanh và theo dõi hẹn giờ — luôn sẵn sàng mà không che khuất công việc.
+          </p>
+        </div>
+
+        <figure class="cinema-frame reveal" data-lightbox>
+          <img src="./assets/showcase/notch-live.jpg" alt="Marine WinMac Dynamic Island &amp; Notch" loading="lazy">
+          <span class="frame-zoom-hint" data-i18n="zoomLabel">Phóng to</span>
+        </figure>
+
+        <div class="dark-grid reveal">
+          <article class="dark-card">
+            <div class="dark-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>
+              </svg>
+            </div>
+            <h3 data-i18n="n1Title">Nghe nhạc &amp; Phụ đề YouTube</h3>
+            <p data-i18n="n1Desc">Điều khiển phát nhạc, xem lời bài hát và phụ đề trực tiếp mà không cần chuyển cửa sổ.</p>
+          </article>
+
+          <article class="dark-card">
+            <div class="dark-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>
+              </svg>
+            </div>
+            <h3 data-i18n="n2Title">Kệ tệp kéo thả</h3>
+            <p data-i18n="n2Desc">Thả nhanh hình ảnh, tài liệu vào đỉnh màn hình để chuyển giữa các ứng dụng trong tích tắc.</p>
+          </article>
+
+          <article class="dark-card">
+            <div class="dark-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5"/><path d="M9 2h6"/>
+              </svg>
+            </div>
+            <h3 data-i18n="n3Title">Hẹn giờ một chạm</h3>
+            <p data-i18n="n3Desc">Đếm ngược tập trung ngay trên thanh trạng thái, luôn gọn gàng và dễ theo dõi.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Light Editorial Bento — Control Center, Widgets & Comfort -->
+    <section class="chapter-light">
+      <div class="container">
+        <div class="section-head center reveal">
+          <p class="eyebrow-light" data-i18n="bentoEyebrow">Gọn gàng &amp; tinh tế</p>
+          <h2 class="section-title-light" data-i18n="bentoTitle">Mọi thứ bạn cần. Vừa vặn trong tầm mắt.</h2>
+        </div>
+
+        <div class="bento-grid">
+          <!-- Left Tall Portrait Card: Control Center (560x980) -->
+          <article class="bento-card bento-cc reveal">
+            <div class="bento-copy">
+              <span class="bento-tag" data-i18n="ccTag">Bảng điều khiển</span>
+              <h3>Control Center</h3>
+              <p data-i18n="ccDesc">Wi-Fi, Bluetooth, độ sáng, âm thanh và chế độ Tập trung — tất cả trong một bảng điều khiển kính mờ quen thuộc.</p>
+            </div>
+            <figure class="cc-stage" data-lightbox>
+              <img src="./assets/showcase/control-center.jpg" alt="Marine WinMac Control Center" loading="lazy">
+              <span class="frame-zoom-hint light" data-i18n="zoomLabel">Phóng to</span>
+            </figure>
+          </article>
+
+          <!-- Right Stacked Column -->
+          <div class="bento-stack">
+            <!-- Top Right: 12 Live Widgets Detail Crop -->
+            <article class="bento-card bento-widgets reveal">
+              <div class="bento-copy widgets-copy">
+                <span class="bento-tag" data-i18n="wTag">Màn hình chính</span>
+                <h3 data-i18n="wTitle">12 Tiện ích sống động</h3>
+                <p data-i18n="wDesc">Cập nhật ngay trên màn hình với lớp kính phủ tuyết tinh xảo và thông tin dễ nhìn.</p>
+                <ul class="clean-list">
+                  <li data-i18n="wItem1">Đồng hồ Cực quang &amp; dự báo thời tiết theo giờ</li>
+                  <li data-i18n="wItem2">Lịch ngày, hiệu ứng tuyết rơi &amp; cảnh quan động</li>
+                  <li data-i18n="wItem3">Theo dõi pin, mức CPU và RAM trực quan</li>
+                </ul>
+              </div>
+              <figure class="widgets-crop" data-lightbox data-lightbox-src="./assets/showcase/desktop-bloom.jpg">
+                <img src="./assets/showcase/desktop-bloom.jpg" alt="Marine WinMac Live Widgets" loading="lazy">
+              </figure>
+            </article>
+
+            <!-- Bottom Right: Quiet Comfort & Performance -->
+            <article class="bento-card bento-comfort reveal">
+              <div class="comfort-stat">
+                <span class="comfort-kicker" data-i18n="cKicker">Siêu nhẹ mỗi ngày</span>
+                <div class="comfort-big">
+                  <strong>~7</strong><span>MB RAM</span>
+                </div>
+                <div class="comfort-bar" aria-hidden="true">
+                  <div class="comfort-bar-fill"></div>
+                </div>
+                <p class="comfort-caption" data-i18n="cCap">Hoạt động êm ái suốt cả ngày mà máy vẫn thoáng mượt.</p>
+              </div>
+              <div class="comfort-points">
+                <h3 data-i18n="cTitle">Nhẹ đến bất ngờ. Gọn gàng mỗi ngày.</h3>
+                <ul class="comfort-list">
+                  <li data-i18n="cItem1">Tự tạm dừng khi chơi game hoặc xem phim toàn màn hình</li>
+                  <li data-i18n="cItem2">17 hiệu ứng đóng cửa sổ mượt mà theo sở thích</li>
+                  <li data-i18n="cItem3">Tắt bật tức thì, gỡ cài đặt sạch hoàn toàn</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3.5: Cinema Dark Chapter — Interactive 17 Window Close Effects -->
+    <section id="closefx" class="chapter-dark chapter-closefx">
+      <div class="container">
+        <div class="section-head center reveal">
+          <p class="eyebrow-dark" data-i18n="fxEyebrow">17 hiệu ứng đóng cửa sổ</p>
+          <h2 class="section-title-dark" data-i18n="fxTitle">Đóng cửa sổ cũng thật đã mắt.</h2>
+          <p class="section-lead-dark" data-i18n="fxLead">
+            Mỗi lần nhấn nút đỏ đóng ứng dụng hay tab cửa sổ, chọn ngay hiệu ứng yêu thích — bấm thử trực tiếp bên dưới.
+          </p>
+        </div>
+
+        <div class="closefx-stage reveal">
+          <img class="closefx-bg" src="./assets/showcase/desktop-live.jpg" alt="" aria-hidden="true" loading="lazy">
+          <div class="closefx-scrim" aria-hidden="true"></div>
+          <canvas id="closefx-canvas" class="closefx-canvas" aria-label="Xem thử hiệu ứng đóng cửa sổ"></canvas>
+          <div class="closefx-bar">
+            <div class="closefx-bar-info">
+              <strong id="fx-active-name">Tan như tuyết bay</strong>
+              <span data-i18n="fxHint">Bấm nút đỏ ● trên cửa sổ hoặc chọn hiệu ứng bên dưới</span>
+            </div>
+            <button type="button" id="fx-replay-btn" class="fx-replay-btn">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
+              </svg>
+              <span data-i18n="fxReplay">Xem thử lại</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="fx-grid reveal" id="fx-grid" role="tablist" aria-label="Hiệu ứng đóng cửa sổ"></div>
+      </div>
+    </section>
+
+    <!-- Section 4: Interactive Settings Explorer (White Surface, Zero Duplicates) -->
+    <section id="settings" class="chapter-white">
+      <div class="container">
+        <div class="section-head center reveal">
+          <p class="eyebrow-light" data-i18n="setEyebrow">Tùy biến toàn diện</p>
+          <h2 class="section-title-light" data-i18n="setTitle">Mọi cài đặt trong một cửa sổ duy nhất.</h2>
+          <p class="section-lead-light" data-i18n="setLead">
+            Thiết kế quen thuộc, rõ ràng và dễ làm quen ngay từ lần mở đầu tiên.
+          </p>
+        </div>
+
+        <div class="explorer reveal">
+          <div class="explorer-tabs" role="tablist" aria-label="Settings sections">
+            <button type="button" class="exp-tab is-active" role="tab" aria-selected="true" data-exp-slide="0" data-i18n="expTab0">Giao diện</button>
+            <button type="button" class="exp-tab" role="tab" aria-selected="false" data-exp-slide="1" data-i18n="expTab1">Hình nền động</button>
+            <button type="button" class="exp-tab" role="tab" aria-selected="false" data-exp-slide="2" data-i18n="expTab2">Quản lý cửa sổ</button>
+            <button type="button" class="exp-tab" role="tab" aria-selected="false" data-exp-slide="3" data-i18n="expTab3">Tự động cập nhật</button>
+          </div>
+
+          <p class="explorer-caption" id="explorer-caption" data-i18n="expDesc0">
+            Chọn tỷ lệ hiển thị, chế độ Tự động / Sáng / Tối, màu nhấn và 4 kiểu biểu tượng (Mặc định, Tối, Trong suốt, Tô màu).
+          </p>
+
+          <div class="explorer-stage" id="explorer-stage" role="button" tabindex="0" aria-label="Phóng to ảnh cài đặt">
+            <img class="exp-media is-active" data-exp-media="0" src="./assets/showcase/settings-appearance.jpg" alt="Cài đặt Giao diện Marine WinMac" loading="lazy">
+            <img class="exp-media" data-exp-media="1" src="./assets/showcase/settings-wallpaper.jpg" alt="Cài đặt Hình nền động Marine WinMac" loading="lazy">
+            <img class="exp-media" data-exp-media="2" src="./assets/showcase/settings-closefx.jpg" alt="Cài đặt Quản lý cửa sổ Marine WinMac" loading="lazy">
+            <img class="exp-media" data-exp-media="3" src="./assets/showcase/settings-about.jpg" alt="Cài đặt Tự động cập nhật Marine WinMac" loading="lazy">
+            <span class="frame-zoom-hint light" data-i18n="zoomLabel">Phóng to</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Concise FAQ (Light Tint Surface) -->
+    <section id="faq" class="chapter-light">
+      <div class="container faq-wrap">
+        <div class="section-head center reveal">
+          <p class="eyebrow-light" data-i18n="faqEyebrow">Giải đáp nhanh</p>
+          <h2 class="section-title-light" data-i18n="faqTitle">Câu hỏi thường gặp</h2>
+        </div>
+
+        <div class="faq-list reveal">
+          <details class="faq-item" open>
+            <summary data-i18n="q1">Có làm nặng máy hay ảnh hưởng khi chơi game không?</summary>
+            <p data-i18n="a1">Không. Marine WinMac chỉ dùng khoảng 7 MB RAM khi hoạt động nền và tự động tạm dừng hiệu ứng mỗi khi bạn mở game hoặc ứng dụng toàn màn hình.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary data-i18n="q2">Có chỉnh sửa tệp hệ thống hay gây lỗi Windows không?</summary>
+            <p data-i18n="a2">Hoàn toàn không. Ứng dụng không can thiệp hay thay thế tệp gốc của Windows. Bạn có thể tắt bất kỳ lúc nào hoặc gỡ cài đặt sạch sẽ như phần mềm thông thường.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary data-i18n="q3">Hỗ trợ những phiên bản Windows nào?</summary>
+            <p data-i18n="a3">Marine WinMac hỗ trợ Windows 10 (bản 22H2 trở lên) và Windows 11 64-bit, tương thích tốt với cả màn hình thường lẫn màn hình độ phân giải cao.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary data-i18n="q4">Marine WinMac có miễn phí không?</summary>
+            <p data-i18n="a4">Có. Phần mềm hoàn toàn miễn phí cho mục đích sử dụng cá nhân và phi thương mại, kèm tính năng tự động cập nhật bản cải tiến mới ngay trong Cài đặt.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary data-i18n="q5">Tại sao Windows hiện cảnh báo SmartScreen khi cài đặt?</summary>
+            <p data-i18n="a5">Đây là thông báo mặc định của Windows với các phần mềm độc lập mới phát hành chưa đăng ký chứng chỉ doanh nghiệp. Bạn có thể đối chiếu mã SHA-256 ở mục tải xuống rồi chọn More info → Run anyway để cài đặt.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 6: Cinema Dark Download Finale -->
+    <section id="download" class="chapter-download">
+      <div class="container">
+        <div class="download-card reveal">
+          <div class="dl-logo-wrap" aria-hidden="true">
+            <img src="./assets/marine-m-logo.png" alt="" width="68" height="68">
+          </div>
+
+          <h2 class="dl-title" data-i18n="dlTitle">Làm mới màn hình Windows ngay hôm nay.</h2>
+
+          <p class="dl-meta">
+            <span class="dl-meta-group">
+              <strong id="dl-version">v1.0.1</strong>
+              <span aria-hidden="true">·</span>
+              <span id="dl-size">5.0 MB</span>
+            </span>
+            <span class="dl-meta-sep" aria-hidden="true">·</span>
+            <span class="dl-meta-group">
+              <span data-i18n="dlOs">Windows 10 &amp; 11 (64-bit)</span>
+              <span aria-hidden="true">·</span>
+              <span data-i18n="dlFree">Miễn phí</span>
+            </span>
+          </p>
+
+          <a id="dl-primary-btn" class="btn btn-primary btn-xl" href="https://github.com/twhunq/marine-winmac/releases/latest/download/MarineWinMac-Setup-x64.exe">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            <span data-i18n="dlPrimaryBtn">Tải miễn phí (.exe)</span>
+          </a>
+
+          <details class="dl-trust">
+            <summary data-i18n="trustSummary">Hướng dẫn mở SmartScreen &amp; mã SHA-256</summary>
+            <div class="dl-trust-body">
+              <p data-i18n="trustNote">Nếu Windows SmartScreen hiện lên, chọn <strong>More info</strong> → <strong>Run anyway</strong> để tiếp tục cài đặt.</p>
+              <div class="sha-row" id="sha-row" hidden>
+                <span class="sha-label">SHA-256</span>
+                <code id="sha-value"></code>
+                <button type="button" id="copy-sha" class="copy-btn" data-i18n="copyBtn">Chép</button>
+              </div>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="./assets/marine-m-logo.png" alt="" width="22" height="22">
+        <span>Marine WinMac</span>
+      </div>
+      <span>PolyForm Noncommercial 1.0.0</span>
+    </div>
+  </footer>
+
+  <dialog id="lightbox" class="lightbox" aria-label="Xem ảnh lớn">
+    <button id="lb-close" class="lb-close" type="button" aria-label="Đóng">×</button>
+    <img id="lb-img" src="" alt="">
+  </dialog>
+
+  <script src="./config.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
