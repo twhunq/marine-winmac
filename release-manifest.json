@@ -1,0 +1,11 @@
+{
+    "version":  "1.0.0",
+    "tag":  "v1.0.0",
+    "released_at":  "2026-12-21T02:27:30Z",
+    "asset":  "MarineWinMac-Setup-x64.exe",
+    "size":  5244326,
+    "sha256":  "f2a201695f8d2eafa55f997af9a61eec74f55973ab02b8f51fa3301924785fe5",
+    "url":  "https://github.com/twhunq/marine-winmac/releases/download/v1.0.0/MarineWinMac-Setup-x64.exe",
+    "notes_vi":  "Phát hành chính thức Marine WinMac v1.0.0: Giao diện macOS Liquid Glass cho Windows 10 \u0026 11, bộ cài chọn ổ đĩa \u0026 shortcut, mã hóa tài nguyên nhúng, và hệ thống tự động cập nhật từ xa kèm nút Đóng / Không nhắc lại.",
+    "notes_en":  "Official Marine WinMac v1.0.0 release: macOS Liquid Glass UI for Windows 10 \u0026 11, custom-drive installer with shortcuts, encrypted embedded assets, and remote auto-updates with Close / Don\u0027t remind controls."
+}

@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#070a14">
+  <title>Marine WinMac — Trải nghiệm macOS Liquid Glass cho Windows 10 &amp; 11</title>
+  <meta name="description" content="Biến Windows 10 &amp; 11 thành không gian macOS Liquid Glass mượt mà: Dock, Dynamic Island, Control Center, Launchpad, Quick Search và Widgets. Viết bằng Rust native, siêu nhẹ (~7 MB RAM), tự động cập nhật.">
+  <meta property="og:title" content="Marine WinMac — macOS Liquid Glass cho Windows 10 &amp; 11">
+  <meta property="og:description" content="Dock, Dynamic Island, Menu Bar, Control Center, Widgets và Live Wallpaper. Siêu nhẹ với Rust native, cài đặt nhanh, tự động cập nhật từ xa.">
+  <meta property="og:image" content="./assets/screenshots/desktop-showcase.png">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/png" href="./assets/winmac-logo.png">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="bg-canvas" aria-hidden="true">
+    <div class="aurora aurora-1"></div>
+    <div class="aurora aurora-2"></div>
+    <div class="aurora aurora-3"></div>
+    <div class="grid-sheen"></div>
+  </div>
+
+  <!-- Navigation -->
+  <header class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="#top" class="brand">
+        <img src="./assets/winmac-logo.png" alt="Marine WinMac" width="32" height="32">
+        <span class="brand-name">Marine WinMac</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#demo" data-i18n="navDemo">Demo</a>
+        <a href="#video" data-i18n="navVideo">Video</a>
+        <a href="#features" data-i18n="navFeatures">Tính năng</a>
+        <a href="#gallery" data-i18n="navGallery">Giao diện</a>
+        <a href="#download" data-i18n="navDownload">Tải xuống</a>
+      </nav>
+      <div class="nav-actions">
+        <button id="lang-toggle" class="lang-btn" type="button" aria-label="Switch language">EN</button>
+        <a href="#download" class="nav-cta" data-i18n="navGetExe">Tải .EXE</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero container">
+      <div class="hero-badge reveal">
+        <span class="badge-dot"></span>
+        <span id="hero-version">v1.0.0</span>
+        <span class="badge-sep">·</span>
+        <span data-i18n="heroBadge">Windows 10 22H2 &amp; Windows 11 x64</span>
+      </div>
+
+      <h1 class="hero-title reveal">
+        <span data-i18n="heroTitle1">Windows của bạn.</span><br>
+        <span class="gradient-text" data-i18n="heroTitle2">Tinh tế như Liquid Glass.</span>
+      </h1>
+
+      <p class="hero-subtitle reveal" data-i18n="heroSubtitle">
+        Dock phóng to mượt mà, Dynamic Island tương tác, Control Center, Quick Search, Launchpad và Widgets thời gian thực — được xây dựng bằng Rust native siêu nhẹ, mã hóa bảo vệ tài nguyên và tự động cập nhật từ xa.
+      </p>
+
+      <div class="hero-cta reveal">
+        <a id="hero-download-btn" class="btn btn-primary" href="https://github.com/twhunq/marine-winmac/releases/latest/download/MarineWinMac-Setup-x64.exe">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          <span data-i18n="downloadBtn">Tải MarineWinMac-Setup-x64.exe</span>
+          <span id="hero-file-size" class="btn-meta">x64</span>
+        </a>
+        <a class="btn btn-glass" href="#demo">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="5 3 19 12 5 21 5 3"/>
+          </svg>
+          <span data-i18n="tryDemoBtn">Trải nghiệm Demo</span>
+        </a>
+      </div>
+
+      <div class="hero-stats reveal">
+        <div class="stat-pill">
+          <strong>~7 MB</strong>
+          <span data-i18n="statRam">RAM quan sát thực tế</span>
+        </div>
+        <div class="stat-pill">
+          <strong>Rust Native</strong>
+          <span data-i18n="statNative">Không Electron / WebView</span>
+        </div>
+        <div class="stat-pill">
+          <strong>Auto-Update</strong>
+          <span data-i18n="statUpdate">Cập nhật từ xa an toàn</span>
+        </div>
+        <div class="stat-pill">
+          <strong>VI · EN</strong>
+          <span data-i18n="statLang">Song ngữ toàn diện</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Live Desktop Demo -->
+    <section id="demo" class="section container">
+      <div class="section-head reveal">
+        <span class="eyebrow" data-i18n="demoEyebrow">DEMO TƯƠNG TÁC TRỰC TIẾP</span>
+        <h2 data-i18n="demoTitle">Dùng thử ngay trên trình duyệt</h2>
+        <p data-i18n="demoDesc">Rê chuột trên Dock để xem hiệu ứng phóng to. Bấm Dynamic Island, Control Center, Spotlight hoặc Launchpad để khám phá cảm giác Liquid Glass.</p>
+      </div>
+
+      <div class="demo-shell reveal" id="demo-shell">
+        <div class="demo-viewport" id="demo-viewport" data-glass-mode="glass">
+          <img class="demo-wallpaper" src="./assets/screenshots/desktop-blue.png" alt="Marine WinMac desktop wallpaper" draggable="false">
+          <div class="demo-wallpaper-tint"></div>
+
+          <!-- Top Menu Bar -->
+          <div class="mac-menubar">
+            <div class="mb-left">
+              <button class="mb-item mb-logo" id="mb-logo-btn" type="button" title="Marine WinMac">
+                <img src="./assets/winmac-logo.png" alt="" width="15" height="15">
+              </button>
+              <span class="mb-item mb-bold">Marine WinMac</span>
+              <span class="mb-item mb-hide-sm" data-i18n="mbFile">Tệp</span>
+              <span class="mb-item mb-hide-sm" data-i18n="mbView">Hiển thị</span>
+              <span class="mb-item mb-hide-sm" data-i18n="mbWindow">Cửa sổ</span>
+            </div>
+
+            <!-- Interactive Dynamic Island -->
+            <button class="dynamic-island" id="dynamic-island" type="button" aria-expanded="false" aria-label="Dynamic Island">
+              <div class="di-compact">
+                <span class="di-art-dot"></span>
+                <span class="di-time" id="di-clock">09:41</span>
+                <span class="di-eq" aria-hidden="true"><i></i><i></i><i></i></span>
+              </div>
+              <div class="di-expanded" id="di-expanded" hidden>
+                <div class="di-tabs" role="tablist">
+                  <span class="di-tab is-active" data-di-tab="media" data-i18n="diMedia">Nhạc</span>
+                  <span class="di-tab" data-di-tab="timer" data-i18n="diTimer">Hẹn giờ</span>
+                  <span class="di-tab" data-di-tab="shelf" data-i18n="diShelf">Kệ tệp</span>
+                </div>
+                <div class="di-pane is-active" data-di-pane="media">
+                  <div class="di-track-row">
+                    <div class="di-cover">♪</div>
+                    <div class="di-meta">
+                      <strong>Midnight Glass</strong>
+                      <span>Lo-Fi Studio · YouTube Caption</span>
+                    </div>
+                    <span class="di-play-btn" id="di-play-btn">❚❚</span>
+                  </div>
+                  <div class="di-lyric" id="di-lyric">“Ánh sáng phản chiếu qua lớp kính mờ trên Windows…”</div>
+                  <div class="di-progress"><span id="di-progress-bar"></span></div>
+                </div>
+                <div class="di-pane" data-di-pane="timer">
+                  <div class="di-timer-display" id="di-timer-display">25:00</div>
+                  <div class="di-timer-sub" data-i18n="diTimerSub">Chế độ tập trung Pomodoro</div>
+                </div>
+                <div class="di-pane" data-di-pane="shelf">
+                  <div class="di-shelf-grid">
+                    <div class="di-file">📄 brief.pdf</div>
+                    <div class="di-file">🖼 glass.png</div>
+                    <div class="di-file">📦 setup.exe</div>
+                  </div>
+                </div>
+              </div>
+            </button>
+
+            <div class="mb-right">
+              <button class="mb-item" id="mb-search-btn" type="button" title="Quick Search" aria-label="Quick Search">
+                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              </button>
+              <button class="mb-item" id="mb-cc-btn" type="button" title="Control Center" aria-label="Control Center">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="7" x2="20" y2="7"/><circle cx="9" cy="7" r="2.2" fill="currentColor"/><line x1="4" y1="17" x2="20" y2="17"/><circle cx="15" cy="17" r="2.2" fill="currentColor"/></svg>
+              </button>
+              <span class="mb-item mb-battery">100%</span>
+            </div>
+          </div>
+
+          <!-- Desktop Widgets -->
+          <div class="demo-widgets">
+            <div class="demo-widget widget-clock">
+              <div class="w-label" data-i18n="widgetWeather">Hà Nội · Nắng nhẹ</div>
+              <div class="w-big">26°</div>
+              <div class="w-sub" id="widget-date">Thứ 2 · 21/12</div>
+            </div>
+            <div class="demo-widget widget-sys">
+              <div class="w-label" data-i18n="widgetPerf">Hiệu năng Marine WinMac</div>
+              <div class="w-ring-row">
+                <div class="w-ring"><span>7MB</span></div>
+                <div class="w-sys-meta">
+                  <strong>RAM: ~7.2 MB</strong>
+                  <span>CPU: 0.1%</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Control Center Popup -->
+          <div class="demo-popup control-center" id="demo-cc" hidden>
+            <div class="cc-grid">
+              <button class="cc-tile is-on" type="button" data-cc-toggle>
+                <span class="cc-icon">⌁</span>
+                <div><strong>Wi-Fi</strong><small>Studio 6E</small></div>
+              </button>
+              <button class="cc-tile is-on" type="button" data-cc-toggle>
+                <span class="cc-icon">ᛒ</span>
+                <div><strong>Bluetooth</strong><small>AirPods</small></div>
+              </button>
+            </div>
+            <div class="cc-mode-row">
+              <span class="cc-label" data-i18n="ccTheme">Chế độ kính</span>
+              <div class="cc-segments">
+                <button type="button" class="cc-seg is-active" data-mode="glass" data-i18n="modeGlass">Kính</button>
+                <button type="button" class="cc-seg" data-mode="dark" data-i18n="modeDark">Tối</button>
+                <button type="button" class="cc-seg" data-mode="light" data-i18n="modeLight">Sáng</button>
+              </div>
+            </div>
+            <label class="cc-slider">
+              <span data-i18n="ccBright">Độ sáng</span>
+              <input type="range" id="cc-bright" min="45" max="115" value="100">
+            </label>
+            <label class="cc-slider">
+              <span data-i18n="ccBlur">Độ mờ kính</span>
+              <input type="range" id="cc-blur" min="6" max="32" value="18">
+            </label>
+          </div>
+
+          <!-- Spotlight Quick Search -->
+          <div class="demo-popup spotlight-box" id="demo-spotlight" hidden>
+            <div class="sp-input-row">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input type="text" id="sp-input" placeholder="Tìm ứng dụng, tác vụ nhanh..." autocomplete="off">
+            </div>
+            <div class="sp-results" id="sp-results"></div>
+          </div>
+
+          <!-- Launchpad Overlay -->
+          <div class="demo-launchpad" id="demo-launchpad" hidden>
+            <div class="lp-grid" id="lp-grid"></div>
+            <button class="lp-close" id="lp-close" type="button" data-i18n="lpClose">Nhấn để đóng</button>
+          </div>
+
+          <!-- Interactive Dock -->
+          <div class="demo-dock-wrap">
+            <div class="demo-dock" id="demo-dock" role="toolbar" aria-label="Dock">
+              <button class="dock-item" type="button" data-dock-action="launchpad" style="--c1:#38bdf8;--c2:#2563eb" title="Launchpad"><span>⌘</span></button>
+              <button class="dock-item" type="button" data-dock-action="island" style="--c1:#a78bfa;--c2:#7c3aed" title="Dynamic Island"><span>♪</span></button>
+              <button class="dock-item" type="button" data-dock-action="spotlight" style="--c1:#fb923c;--c2:#f97316" title="Quick Search"><span>⌕</span></button>
+              <button class="dock-item" type="button" data-dock-action="cc" style="--c1:#34d399;--c2:#059669" title="Control Center"><span>☰</span></button>
+              <div class="dock-sep"></div>
+              <button class="dock-item" type="button" data-dock-action="theme" style="--c1:#f472b6;--c2:#db2777" title="Switch Theme"><span>◐</span></button>
+              <button class="dock-item" type="button" data-dock-action="download" style="--c1:#60a5fa;--c2:#1d4ed8" title="Download"><span>↓</span></button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tour controls -->
+        <div class="demo-controls">
+          <button type="button" class="tour-chip" data-tour="island" data-i18n="tourIsland">Mở Dynamic Island</button>
+          <button type="button" class="tour-chip" data-tour="cc" data-i18n="tourCc">Mở Control Center</button>
+          <button type="button" class="tour-chip" data-tour="spotlight" data-i18n="tourSpotlight">Tìm kiếm nhanh</button>
+          <button type="button" class="tour-chip" data-tour="launchpad" data-i18n="tourLaunchpad">Mở Launchpad</button>
+          <button type="button" class="tour-chip" data-tour="cycle-mode" data-i18n="tourTheme">Đổi Kính / Tối / Sáng</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Video / Showcase Reel Section -->
+    <section id="video" class="section container">
+      <div class="section-head reveal">
+        <span class="eyebrow" data-i18n="videoEyebrow">VIDEO &amp; TRÌNH DIỄN TÍNH NĂNG</span>
+        <h2 data-i18n="videoTitle">Nhìn tận mắt sức mạnh của Marine WinMac</h2>
+        <p data-i18n="videoDesc">Toàn bộ ảnh chụp đều từ bản chạy thật trên Windows 11. Khung phát cũng hỗ trợ gắn video .mp4 hoặc link YouTube chỉ với 1 dòng trong config.js.</p>
+      </div>
+
+      <div class="video-stage reveal" id="video-stage">
+        <!-- Populated by app.js: video/YouTube if config.videoUrl is set, else interactive screenshot reel -->
+      </div>
+    </section>
+
+    <!-- Bento Features -->
+    <section id="features" class="section container">
+      <div class="section-head reveal">
+        <span class="eyebrow" data-i18n="featEyebrow">TÍNH NĂNG NỔI BẬT</span>
+        <h2 data-i18n="featTitle">Mọi chi tiết đều được trau chuốt</h2>
+      </div>
+
+      <div class="bento-grid">
+        <article class="bento-card bento-wide reveal">
+          <div class="bento-copy">
+            <span class="bento-tag" data-i18n="b1Tag">GIAO DIỆN CHÍNH</span>
+            <h3 data-i18n="b1Title">Dock, Thanh Menu &amp; Liquid Glass thực thụ</h3>
+            <p data-i18n="b1Desc">Phóng to biểu tượng mượt mà, ẩn tự động thông minh, tùy chỉnh độ mờ kính, độ bo góc và logo thanh menu bằng ảnh của riêng bạn.</p>
+          </div>
+          <img src="./assets/screenshots/settings-appearance.png" alt="Settings Appearance" class="bento-img" data-lightbox>
+        </article>
+
+        <article class="bento-card reveal">
+          <div class="bento-copy">
+            <span class="bento-tag" data-i18n="b2Tag">ĐA NHIỆM</span>
+            <h3 data-i18n="b2Title">Dynamic Island + Phụ đề YouTube</h3>
+            <p data-i18n="b2Desc">Nghe nhạc, xem lời bài hát &amp; phụ đề trực tiếp, hẹn giờ Pomodoro và thả nhanh tệp lên kệ tạm thời.</p>
+          </div>
+          <img src="./assets/screenshots/dynamic-island-media.png" alt="Dynamic Island" class="bento-img" data-lightbox>
+        </article>
+
+        <article class="bento-card reveal">
+          <div class="bento-copy">
+            <span class="bento-tag" data-i18n="b3Tag">ĐIỀU KHIỂN NHANH</span>
+            <h3 data-i18n="b3Title">Control Center tùy biến kéo-thả</h3>
+            <p data-i18n="b3Desc">Quản lý Wi-Fi, Bluetooth, âm lượng, độ sáng, chế độ tối và tiết kiệm pin chỉ bằng 1 cú nhấp.</p>
+          </div>
+          <img src="./assets/screenshots/quick-controls.png" alt="Control Center" class="bento-img" data-lightbox>
+        </article>
+
+        <article class="bento-card reveal">
+          <div class="bento-copy">
+            <span class="bento-tag" data-i18n="b4Tag">SIÊU NHẸ</span>
+            <h3 data-i18n="b4Title">Hiệu năng Rust native (~7 MB RAM)</h3>
+            <p data-i18n="b4Desc">Không Electron, không Chromium chạy ngầm. Tự động giải phóng RAM khi nhàn rỗi và có tiến trình guard bảo vệ thanh tác vụ Windows.</p>
+          </div>
+          <img src="./assets/screenshots/process-memory.png" alt="Task Manager RAM usage" class="bento-img bento-img-contain" data-lightbox>
+        </article>
+
+        <article class="bento-card reveal">
+          <div class="bento-copy">
+            <span class="bento-tag" data-i18n="b5Tag">BẢO MẬT &amp; CẬP NHẬT</span>
+            <h3 data-i18n="b5Title">Mã hóa tài nguyên &amp; Auto-Update</h3>
+            <p data-i18n="b5Desc">Font và hình ảnh được mã hóa nhúng thẳng trong EXE, kiểm tra toàn vẹn SHA-256. Thông báo cập nhật từ xa kèm nút Đóng / Không nhắc lại và nút Update ngay đáy menu Cài đặt.</p>
+          </div>
+          <div class="update-preview-card">
+            <div class="up-head">
+              <img src="./assets/winmac-logo.png" alt="" width="28" height="28">
+              <div><strong>Marine WinMac</strong> <span class="up-pill">v1.1.0</span></div>
+            </div>
+            <p data-i18n="upPreviewBody">Đã có bản cập nhật mới — tự động tải, xác minh SHA-256 và cài đè mượt mà.</p>
+            <div class="up-btns">
+              <span class="up-btn-ghost" data-i18n="upDismiss">Không nhắc lại</span>
+              <span class="up-btn-sub" data-i18n="upClose">Đóng</span>
+              <span class="up-btn-accent" data-i18n="upNow">Cập nhật ngay</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Gallery -->
+    <section id="gallery" class="section container">
+      <div class="section-head reveal">
+        <span class="eyebrow" data-i18n="galEyebrow">THƯ VIỆN ẢNH THẬT</span>
+        <h2 data-i18n="galTitle">Bấm vào từng ảnh để xem độ phân giải gốc</h2>
+      </div>
+      <div class="gallery-grid">
+        <figure class="gal-item reveal" data-lightbox>
+          <img src="./assets/screenshots/desktop-showcase.png" alt="Marine WinMac Desktop Showcase" loading="lazy">
+          <figcaption data-i18n="gal1">Toàn cảnh desktop Liquid Glass</figcaption>
+        </figure>
+        <figure class="gal-item reveal" data-lightbox>
+          <img src="./assets/screenshots/launchpad.png" alt="Launchpad" loading="lazy">
+          <figcaption data-i18n="gal2">Launchpad phân loại ứng dụng thông minh</figcaption>
+        </figure>
+        <figure class="gal-item reveal" data-lightbox>
+          <img src="./assets/screenshots/quick-search.png" alt="Quick Search" loading="lazy">
+          <figcaption data-i18n="gal3">Quick Search &amp; lịch sử clipboard</figcaption>
+        </figure>
+        <figure class="gal-item reveal" data-lightbox>
+          <img src="./assets/screenshots/widgets.png" alt="Desktop Widgets" loading="lazy">
+          <figcaption data-i18n="gal4">Widgets đồng hồ, thời tiết &amp; hệ thống</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Download & Setup -->
+    <section id="download" class="section container">
+      <div class="download-card reveal">
+        <div class="dl-left">
+          <span class="eyebrow" data-i18n="dlEyebrow">TẢI XUỐNG CHÍNH THỨC</span>
+          <h2 data-i18n="dlTitle">Sẵn sàng nâng cấp desktop của bạn</h2>
+          <p class="dl-meta-line">
+            <strong id="dl-version">v1.0.0</strong>
+            <span>·</span>
+            <span id="dl-size">—</span>
+            <span>·</span>
+            <span data-i18n="dlOs">Windows 10 22H2 / Windows 11 (x64)</span>
+          </p>
+
+          <div class="dl-notes">
+            <h3 data-i18n="dlChangelog">Có gì mới trong bản phát hành</h3>
+            <p id="dl-notes-text">Đang tải thông tin phiên bản mới nhất…</p>
+          </div>
+
+          <div class="dl-actions">
+            <a id="dl-primary-btn" class="btn btn-primary btn-lg" href="https://github.com/twhunq/marine-winmac/releases/latest/download/MarineWinMac-Setup-x64.exe">
+              <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+              <span data-i18n="dlBtnLabel">Tải bộ cài đặt (.exe)</span>
+            </a>
+            <a id="dl-releases-link" class="btn btn-glass btn-lg" href="https://github.com/twhunq/marine-winmac/releases" target="_blank" rel="noopener noreferrer" data-i18n="dlAllReleases">Tất cả phiên bản</a>
+          </div>
+
+          <div class="sha-row" id="sha-row" hidden>
+            <span class="sha-label">SHA-256:</span>
+            <code id="sha-value"></code>
+            <button type="button" id="copy-sha" class="copy-btn" data-i18n="copyBtn">Sao chép</button>
+          </div>
+        </div>
+
+        <div class="dl-right">
+          <div class="step-card">
+            <span class="step-num">1</span>
+            <div>
+              <strong data-i18n="s1Title">Mở MarineWinMac-Setup-x64.exe</strong>
+              <p data-i18n="s1Desc">Trình cài đặt hiện đại hỗ trợ tiếng Việt &amp; tiếng Anh, tự động bao gồm DLL cần thiết.</p>
+            </div>
+          </div>
+          <div class="step-card">
+            <span class="step-num">2</span>
+            <div>
+              <strong data-i18n="s2Title">Chọn ổ đĩa &amp; Shortcut tùy ý</strong>
+              <p data-i18n="s2Desc">Tự do chọn thư mục cài đặt (ổ C, D, E…), bật/tắt Desktop Shortcut, Start Menu và khởi động cùng Windows.</p>
+            </div>
+          </div>
+          <div class="step-card">
+            <span class="step-num">3</span>
+            <div>
+              <strong data-i18n="s3Title">Tự động cập nhật từ xa</strong>
+              <p data-i18n="s3Desc">Mỗi khi có tính năng mới, app tự nhắc trên màn hình hoặc bấm nút Update ở đáy menu Cài đặt.</p>
+            </div>
+          </div>
+          <div class="smartscreen-note">
+            <strong data-i18n="ssTitle">Lưu ý Windows SmartScreen:</strong>
+            <span data-i18n="ssDesc">Vì bản cài đặt chưa gắn chứng chỉ ký số trả phí, nếu Windows hiện cảnh báo, hãy chọn “More info” → “Run anyway” sau khi kiểm tra mã SHA-256 bên cạnh.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer container">
+    <div class="footer-brand">
+      <img src="./assets/winmac-logo.png" alt="" width="24" height="24">
+      <span>Marine WinMac</span>
+    </div>
+    <p class="footer-meta">
+      <span data-i18n="footerLicense">Giấy phép PolyForm Noncommercial 1.0.0 · Không liên kết với Apple hay Microsoft.</span>
+    </p>
+    <div class="footer-links">
+      <a href="https://github.com/twhunq/marine-winmac/releases" target="_blank" rel="noopener noreferrer">Releases</a>
+      <a href="#demo" data-i18n="navDemo">Demo</a>
+      <a href="#download" data-i18n="navDownload">Tải xuống</a>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <dialog id="lightbox" class="lightbox" aria-label="Image preview">
+    <button id="lb-close" class="lb-close" type="button" aria-label="Close">×</button>
+    <img id="lb-img" src="" alt="">
+    <p id="lb-caption"></p>
+  </dialog>
+
+  <script src="./config.js"></script>
+  <script src="./demo.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
